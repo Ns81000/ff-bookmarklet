@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FF Direct Extractor — 1-Click Bookmarklet</title>
+  <meta name="description" content="Zero-backend, zero-extension bookmarklet to convert fuckingfast.co links into Direct_Links.txt directly in your browser.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23cbff2e'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='14' fill='%230a0c0e'%3EFF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">FF</span>
+      <span class="brand-name">Direct Extractor</span>
+    </div>
+    <div class="topbar-right">
+      <span class="pill-meta" id="payload-size">Zero Server · 100% Local</span>
+      <button class="btn-ghost" id="top-preview" type="button">Preview Modal</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero reveal" style="--d:0ms">
+      <p class="eyebrow">Same-Origin Bookmarklet · No Extensions · GitHub Pages Ready</p>
+      <h1>Turn raw link dumps into <code>Direct_Links.txt</code> in one click.</h1>
+      <p class="lead">
+        Runs directly inside <strong>fuckingfast.co</strong> using your own browser session—no backend server,
+        no cold starts, and no datacenter Cloudflare blocks.
+      </p>
+    </section>
+
+    <section class="dock reveal" style="--d:70ms" aria-label="One-click installation">
+      <div class="dock-head">
+        <div>
+          <span class="dock-label">Step 1 — Install Bookmarklet</span>
+          <p class="dock-sub">Drag the green button onto your Bookmarks Bar, or copy it for mobile.</p>
+        </div>
+        <span class="owner-tag">Ns81000</span>
+      </div>
+
+      <div class="dock-actions">
+        <a id="bm-link" class="drag-pill" href="#install" draggable="true">
+          <svg class="grip" width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="3.5" r="1.3"/><circle cx="11" cy="3.5" r="1.3"/>
+            <circle cx="5" cy="8" r="1.3"/><circle cx="11" cy="8" r="1.3"/>
+            <circle cx="5" cy="12.5" r="1.3"/><circle cx="11" cy="12.5" r="1.3"/>
+          </svg>
+          <span>FF Direct Extractor</span>
+        </a>
+
+        <button id="copy-bm" class="btn-secondary" type="button">Copy Bookmarklet Code</button>
+        <button id="preview-bm" class="btn-secondary" type="button">Test Demo Modal</button>
+      </div>
+
+      <p class="dock-feedback" id="dock-msg" role="status" aria-live="polite"></p>
+
+      <dl class="specs">
+        <div>
+          <dt>Concurrency</dt>
+          <dd>6× Parallel</dd>
+        </div>
+        <div>
+          <dt>Input</dt>
+          <dd>Paste or .txt Drop</dd>
+        </div>
+        <div>
+          <dt>Output</dt>
+          <dd>Direct_Links.txt</dd>
+        </div>
+        <div>
+          <dt>Payload</dt>
+          <dd id="spec-bytes">Self-Contained</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="guide reveal" style="--d:130ms" aria-label="How to use">
+      <div class="guide-head">
+        <h2>How to Install &amp; Run</h2>
+        <div class="tabs" role="tablist" aria-label="Platform instructions">
+          <button class="tab active" role="tab" aria-selected="true" aria-controls="panel-desktop" id="tab-desktop" type="button">Desktop</button>
+          <button class="tab" role="tab" aria-selected="false" aria-controls="panel-mobile" id="tab-mobile" type="button">Mobile</button>
+        </div>
+      </div>
+
+      <ol class="steps" id="panel-desktop" role="tabpanel" aria-labelledby="tab-desktop">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <strong>Show your Bookmarks Bar</strong>
+            <p>Press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (Windows/Linux) or <kbd>Cmd</kbd>+<kbd>Shift</kbd>+<kbd>B</kbd> (Mac).</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <strong>Drag the lime button up</strong>
+            <p>Drag <strong>FF Direct Extractor</strong> straight onto your Bookmarks Bar. Done—no extension needed.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <strong>Run it on any fuckingfast.co page</strong>
+            <p>Open <a href="https://fuckingfast.co/" target="_blank" rel="noopener">fuckingfast.co</a>, click your new bookmark, paste links or drop <code>Links.txt</code>, and <code>Direct_Links.txt</code> downloads automatically.</p>
+          </div>
+        </li>
+      </ol>
+
+      <ol class="steps hidden" id="panel-mobile" role="tabpanel" aria-labelledby="tab-mobile">
+        <li>
+          <span class="num">01</span>
+          <div>
+            <strong>Copy the bookmarklet code</strong>
+            <p>Tap <strong>Copy Bookmarklet Code</strong> above.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">02</span>
+          <div>
+            <strong>Save a bookmark &amp; paste URL</strong>
+            <p>Bookmark any page, open <strong>Bookmarks → Edit</strong>, rename it <code>FF Extractor</code>, and replace its URL with the copied code.</p>
+          </div>
+        </li>
+        <li>
+          <span class="num">03</span>
+          <div>
+            <strong>Trigger it while on fuckingfast.co</strong>
+            <p>Visit <a href="https://fuckingfast.co/" target="_blank" rel="noopener">fuckingfast.co</a>, type <code>FF Extractor</code> in the address bar (Chrome) or tap it in Bookmarks (Safari), then paste or upload your file.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section class="features reveal" style="--d:180ms" aria-label="Built-in optimizations">
+      <article class="feat">
+        <h3>Smart Link Parser</h3>
+        <p>Extracts IDs cleanly from messy webpage text or HTML, skips already-direct <code>/dl/</code> URLs, and removes duplicates while keeping order.</p>
+      </article>
+      <article class="feat">
+        <h3>Retry &amp; Cloudflare Safe</h3>
+        <p>Automatically backs off on <code>429</code>/<code>5xx</code> errors, pauses safely if Cloudflare challenges your session, and exposes a 1-click <strong>Retry Failed</strong> button.</p>
+      </article>
+      <article class="feat">
+        <h3>Zero CSS Collision</h3>
+        <p>Mounts inside an isolated Shadow DOM overlay with zero external network scripts so CSP and host page styles never interfere.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Built for instant static hosting on GitHub Pages</span>
+    <span><a href="https://github.com/Ns81000" target="_blank" rel="noopener">github.com/Ns81000</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
